@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pietate et Armis — 敬畏与行动</title>
+  <meta name="description" content="Pietate et Armis：以敬畏立身，以行动成事。一个关于判断、工具与长期主义的个人站点。">
+  <meta property="og:title" content="Pietate et Armis — 敬畏与行动">
+  <meta property="og:description" content="以敬畏立身，以行动成事。把复杂问题拆成可执行的一步。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pietateetarmis.com/">
+  <meta property="og:image" content="https://pietateetarmis.com/og-image.svg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://pietateetarmis.com/">
+  <style>
+    :root {
+      --paper: #f6f3ec;
+      --ink: #1d1b18;
+      --muted: #6b665e;
+      --line: #d9d2c5;
+      --accent: #9c3b2e;
+      --accent-soft: #efe3dc;
+      --card: #fffdf8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246, 243, 236, .92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+    .navlinks { display: flex; gap: 24px; font-size: 14px; color: var(--muted); }
+    .navlinks a:hover { color: var(--accent); }
+    .hero { padding: 110px 0 90px; border-bottom: 1px solid var(--line); }
+    .eyebrow { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    h1 { margin: 24px 0 8px; font-size: clamp(42px, 8vw, 92px); line-height: 1.05; letter-spacing: -.02em; }
+    .zh { font-size: clamp(24px, 4vw, 40px); font-weight: 400; color: var(--muted); margin: 0 0 28px; }
+    .lead { max-width: 680px; font-size: 19px; color: #3d3933; margin: 0 0 36px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 22px; border-radius: 999px; font-size: 15px;
+      border: 1px solid var(--ink); transition: .2s ease;
+    }
+    .btn.primary { background: var(--ink); color: var(--paper); }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+    .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+    section { padding: 90px 0; border-bottom: 1px solid var(--line); }
+    .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 42px; }
+    h2 { font-size: clamp(28px, 4vw, 44px); margin: 0; font-weight: 500; }
+    .section-note { color: var(--muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 28px 24px; min-height: 230px;
+    }
+    .card .num { font-size: 13px; color: var(--accent); letter-spacing: .12em; }
+    .card h3 { margin: 16px 0 6px; font-size: 24px; font-weight: 500; }
+    .card .latin { font-size: 13px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+    .card p { margin: 18px 0 0; color: #4b4640; }
+    .work { display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .work a {
+      display: grid; grid-template-columns: 60px 1fr auto; gap: 18px; align-items: center;
+      padding: 24px 0; border-bottom: 1px solid var(--line);
+    }
+    .work a:hover .work-name { color: var(--accent); }
+    .work .idx { color: var(--muted); font-size: 14px; }
+    .work-name { font-size: 22px; transition: color .2s ease; }
+    .work-desc { color: var(--muted); font-size: 14px; }
+    .work .arrow { font-size: 20px; color: var(--accent); }
+    .contact { text-align: center; }
+    .contact p { max-width: 620px; margin: 0 auto 28px; color: var(--muted); }
+    footer { padding: 32px 0; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 1100px); }
+      .navlinks { gap: 14px; font-size: 13px; }
+      .hero { padding: 76px 0 64px; }
+      section { padding: 64px 0; }
+      .grid { grid-template-columns: 1fr; }
+      .work a { grid-template-columns: 38px 1fr auto; }
+      .section-title { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">Pietate et Armis</div>
+      <div class="navlinks">
+        <a href="#principles">理念</a>
+        <a href="#work">项目</a>
+        <a href="#contact">联系</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="eyebrow">Est. 2026 · A personal canon</div>
+      <h1>Pietate et Armis</h1>
+      <p class="zh">敬畏与行动</p>
+      <p class="lead">以敬畏立身，以行动成事。把长期主义做成日常，把复杂问题拆成可执行的一步。</p>
+      <div class="cta">
+        <a class="btn primary" href="#principles">看理念</a>
+        <a class="btn ghost" href="#work">看项目</a>
+      </div>
+    </div>
+
+    <section id="principles">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>三个词</h2>
+          <span class="section-note">不是口号，是做事的顺序</span>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="num">01</div>
+            <h3>敬畏</h3>
+            <div class="latin">Pietate</div>
+            <p>尊重事实、尊重周期、尊重每一次选择。慢一点看清，再快一点出手。</p>
+          </article>
+          <article class="card">
+            <div class="num">02</div>
+            <h3>连接</h3>
+            <div class="latin">Et</div>
+            <p>把判断、工具和人的真实需求连起来。好的方案，应该能被普通人用起来。</p>
+          </article>
+          <article class="card">
+            <div class="num">03</div>
+            <h3>行动</h3>
+            <div class="latin">Armis</div>
+            <p>不空谈。用可交付的作品说话，用真实的反馈修正方向。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>在做的事</h2>
+          <span class="section-note">选品、工具、长期项目</span>
+        </div>
+        <div class="work">
+          <a href="https://yourchinahand.com" target="_blank" rel="noopener">
+            <span class="idx mono">01</span>
+            <span><span class="work-name">Your China Hand</span><br><span class="work-desc">个人主页与跨境服务入口</span></span>
+            <span class="arrow">↗</span>
+          </a>
+          <a href="https://chinalegwork.com" target="_blank" rel="noopener">
+            <span class="idx mono">02</span>
+            <span><span class="work-name">China Legwork</span><br><span class="work-desc">成都验厂与采购垂直站</span></span>
+            <span class="arrow">↗</span>
+          </a>
+          <a href="https://floatticker.com" target="_blank" rel="noopener">
+            <span class="idx mono">03</span>
+            <span><span class="work-name">FloatTicker</span><br><span class="work-desc">让经济变化出现在普通人眼前</span></span>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>想聊聊？</h2>
+        <p>从 <a href="https://yourchinahand.com" style="color:var(--accent);border-bottom:1px solid var(--accent)">yourchinahand.com</a> 找到我。写清楚你的问题，比写长介绍更有用。</p>
+        <a class="btn primary" href="https://yourchinahand.com" target="_blank" rel="noopener">打开联系页</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Pietate et Armis</span>
+    <span class="mono">pietateetarmis.com</span>
+  </footer>
+</body>
+</html>
